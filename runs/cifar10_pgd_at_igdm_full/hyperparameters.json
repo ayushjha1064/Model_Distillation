@@ -1,0 +1,38 @@
+{
+  "dataset": "CIFAR-10",
+  "teacher": "Chen2021LTD_WRN34_10",
+  "teacher_architecture": "WideResNet-34-10",
+  "student": "CIFAR ResNet-18",
+  "method": "PGD-AT + IGDM",
+  "threat_model": "Linf",
+  "batch_size": 128,
+  "workers": 4,
+  "seed": 0,
+  "total_epochs": 200,
+  "initial_lr": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "lr_milestones": [
+    100,
+    150
+  ],
+  "lr_gamma": 0.1,
+  "epsilon": 0.03137254901960784,
+  "pgd_step_size": 0.00784313725490196,
+  "pgd_train_steps": 10,
+  "pgd_validation_steps": 20,
+  "igdm_alpha": 60.0,
+  "normalization_mean": [
+    0.4914,
+    0.4822,
+    0.4465
+  ],
+  "normalization_std": [
+    0.2471,
+    0.2435,
+    0.2616
+  ],
+  "train_augmentation": "RandomCrop(32, padding=4) + RandomHorizontalFlip",
+  "attack_input_space": "raw pixels [0,1]",
+  "kl_reduction": "batchmean"
+}

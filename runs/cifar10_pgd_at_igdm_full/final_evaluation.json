@@ -1,0 +1,8 @@
+{
+  "test_examples": 10000,
+  "clean_accuracy_percent": 81.81,
+  "pgd20_accuracy_percent": 53.9,
+  "autoattack_accuracy_percent": 50.04,
+  "norm": "Linf",
+  "epsilon": 0.03137254901960784
+}

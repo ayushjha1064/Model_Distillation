@@ -1,0 +1,18 @@
+# Local Python environments and caches
+.deps/
+.venv/
+**/__pycache__/
+*.py[cod]
+
+# Downloaded datasets, models, and reference material
+data/
+models/
+2312.03286v2.pdf
+
+# Large or transient experiment artifacts
+runs/**/*.pt
+runs/**/autoattack_state.pt
+runs/**/console.log
+runs/**/resume_command.txt
+runs/**/full_200_epoch_command_NOT_RUN.txt
+runs/cifar10_pgd_at_igdm_sanity/

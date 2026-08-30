@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=19mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[skins]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{Navy}{HTML}{183B56}
+\definecolor{Blue}{HTML}{2070B4}
+\definecolor{Teal}{HTML}{168C83}
+\definecolor{Green}{HTML}{278A55}
+\definecolor{Gold}{HTML}{D99B22}
+\definecolor{Red}{HTML}{C64B45}
+\definecolor{Ink}{HTML}{263238}
+\definecolor{Muted}{HTML}{667781}
+\definecolor{PaleBlue}{HTML}{EDF5FA}
+\definecolor{PaleGreen}{HTML}{ECF7F1}
+\definecolor{PaleGold}{HTML}{FFF7E5}
+\definecolor{Rule}{HTML}{D8E2E8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  pdftitle={PGD-AT + IGDM on CIFAR-10: Experimental Results},
+  pdfsubject={Full 200-epoch training and robust evaluation report}
+}
+
+\pagestyle{fancy}
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-7pt}
+\fancyhf{}
+\lhead{\sffamily\small PGD-AT + IGDM / CIFAR-10}
+\rhead{\sffamily\small Experimental Results}
+\cfoot{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\Large\bfseries\sffamily\color{Navy}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{Navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.65em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.22}
+
+\newtcolorbox{summarybox}[1][]{
+  enhanced, colback=PaleBlue, colframe=Blue, boxrule=0.6pt,
+  arc=2mm, left=4mm, right=4mm, top=3mm, bottom=3mm, #1
+}
+\newtcolorbox{takeawaybox}[1][]{
+  enhanced, colback=PaleGreen, colframe=Teal, boxrule=0.7pt,
+  arc=2mm, left=4mm, right=4mm, top=3mm, bottom=3mm, #1
+}
+\newcommand{\metriccard}[3]{%
+  \begin{tcolorbox}[enhanced,colback=#3!7,colframe=#3,boxrule=0.7pt,
+    arc=2mm,left=2mm,right=2mm,top=2mm,bottom=2mm,height=26mm,valign=center]
+    \centering\sffamily\footnotesize\color{Muted}#1\\[1mm]
+    {\fontsize{23}{25}\selectfont\bfseries\color{#3}#2}
+  \end{tcolorbox}%
+}
+\newcommand{\good}[1]{\textcolor{Green}{\bfseries #1}}
+\newcommand{\warn}[1]{\textcolor{Red}{\bfseries #1}}
+\newcommand{\na}{\textcolor{Muted}{Not evaluated}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \sffamily
+  \vspace*{8mm}
+  {\color{Blue}\bfseries\small EXPERIMENT REPORT \textbullet\ MENTOR REVIEW}\par
+  \vspace{5mm}
+  {\fontsize{29}{34}\selectfont\bfseries\color{Navy}
+    PGD-AT + IGDM on CIFAR-10\par}
+  \vspace{2mm}
+  {\Large\color{Muted}Full 200-epoch training and adversarial evaluation}\par
+  \vspace{8mm}
+  {\color{Rule}\rule{\textwidth}{0.8pt}}\par
+  \vspace{7mm}
+
+  \begin{minipage}[t]{0.315\textwidth}
+    \metriccard{CLEAN ACCURACY}{81.81\%}{Blue}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.315\textwidth}
+    \metriccard{PGD-20 ACCURACY}{53.90\%}{Teal}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.315\textwidth}
+    \metriccard{AUTOATTACK ACCURACY}{50.04\%}{Green}
+  \end{minipage}
+
+  \vspace{7mm}
+  \begin{takeawaybox}
+    {\bfseries\color{Navy}Headline result.}\quad
+    The reproduced student exceeds the paper's PGD-20 target by
+    \good{+0.20 percentage points} and its AutoAttack target by
+    \good{+0.41 points}. Clean accuracy is \warn{2.34 points lower}, indicating
+    a robustness--clean-accuracy trade-off relative to the reported reference.
+  \end{takeawaybox}
+
+  \vspace{6mm}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Muted}}l X}
+    Dataset & CIFAR-10 (10,000-image test set) \\
+    Student & CIFAR ResNet-18 \\
+    Teacher & Chen2021LTD\_WRN34\_10 (WideResNet-34-10) \\
+    Method & PGD adversarial training + Indirect Gradient Distillation Module \\
+    Threat model & $\ell_\infty$, $\epsilon=8/255$ \\
+    Run status & Training complete; full PGD-20 and standard AutoAttack complete \\
+  \end{tabularx}
+
+  \vfill
+  {\color{Rule}\rule{\textwidth}{0.8pt}}\par
+  \vspace{3mm}
+  \begin{tabularx}{\textwidth}{X r}
+    \color{Muted}Project: Model Distillation / IGDM Reproduction &
+    \color{Muted}30 August 2026 \\
+  \end{tabularx}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section{Executive summary}
+
+This report documents one complete reproduction run of \emph{Indirect Gradient Matching for
+Adversarial Robust Distillation} (Lee, Cho, and Kim, ICLR 2025). A ResNet-18 student was trained
+for 200 epochs on CIFAR-10 using PGD adversarial training augmented with IGDM, with a robust
+WideResNet-34-10 teacher.
+
+\begin{summarybox}
+  \begin{itemize}
+    \item The final epoch-200 checkpoint reaches \textbf{53.90\% PGD-20} and
+      \textbf{50.04\% AutoAttack} accuracy on all 10,000 CIFAR-10 test images.
+    \item Both robust metrics meet or exceed the corresponding paper targets. AutoAttack,
+      the strongest reported evaluation in this run, is \textbf{0.41 points above} target.
+    \item Final clean accuracy is \textbf{81.81\%}, below the paper target of 84.15\%.
+      The best clean validation result during training was \textbf{82.26\% at epoch 189}.
+    \item The best PGD-20 validation result during training was \textbf{55.24\% at epoch 154};
+      the final independently rerun PGD-20 test result was 53.90\%.
+  \end{itemize}
+\end{summarybox}
+
+The core conclusion is that the run successfully reproduces the paper-level adversarial
+robustness for the evaluated attacks, while leaving a measurable clean-accuracy gap. This should
+be presented as a successful robustness reproduction, not as an exact reproduction of every
+metric: FGSM and C\&W were not evaluated in this run.
+
+\section{Experimental configuration}
+
+\subsection{Model and optimization setup}
+
+{\small
+\hbadness=10000
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.24\textwidth} >{\raggedright\arraybackslash}X >{\bfseries}p{0.18\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & CIFAR-10 & Seed & 0 \\
+Student & CIFAR ResNet-18 & Epochs & 200 \\
+Teacher & WideResNet-34-10 & Batch size & 128 \\
+Teacher checkpoint & \multicolumn{3}{l@{}}{Chen2021LTD\_WRN34\_10} \\
+Optimizer & SGD & Momentum & 0.9 \\
+Initial learning rate & 0.1 & Weight decay & $5\times10^{-4}$ \\
+LR milestones & 100, 150 & LR decay factor & 0.1 \\
+Hardware & \multicolumn{3}{l@{}}{NVIDIA GeForce RTX 3080} \\
+\bottomrule
+\end{tabularx}\par
+}
+
+The learning rate was 0.1 through epoch 100, 0.01 through epoch 150, and 0.001 thereafter.
+Training took approximately \textbf{11.57 GPU-hours}, averaging about 208 seconds per epoch.
+
+\subsection{Adversarial training and IGDM}
+
+Training attacks used 10-step PGD with $\epsilon=8/255$ and step size $2/255$. Validation used
+20-step PGD under the same $\ell_\infty$ radius. Inputs were attacked in raw pixel space $[0,1]$.
+The student objective implemented in the run was
+\[
+  \mathcal{L}_{\mathrm{total}} =
+  \mathcal{L}_{\mathrm{CE}}\!\left(f_S(x+\delta),y\right)
+  + \alpha_t\,\mathcal{L}_{\mathrm{IGDM}},
+  \qquad \alpha_t = 60\,\frac{t}{200},
+\]
+where $\mathcal{L}_{\mathrm{IGDM}}$ is a batch-mean KL divergence between the teacher and student
+logit differences at the symmetric points $x+\delta$ and $x-\delta$. Thus, the IGDM weight was
+ramped linearly from 0.3 at epoch 1 to 60.0 at epoch 200.
+
+Data augmentation consisted of random $32\times32$ crops with four-pixel padding and random
+horizontal flips. CIFAR-10 normalization used
+\[
+  \mu=(0.4914,0.4822,0.4465),\qquad
+  \sigma=(0.2471,0.2435,0.2616).
+\]
+
+\section{Training dynamics}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=1.25cm},
+  width=0.92\textwidth,
+  height=5.1cm,
+  grid=major,
+  grid style={draw=Rule!70},
+  axis line style={draw=Muted},
+  tick style={draw=Muted},
+  tick label style={font=\small\sffamily,color=Ink},
+  label style={font=\small\sffamily,color=Ink},
+  legend style={font=\small\sffamily,draw=none,fill=white,at={(0.5,1.02)},anchor=south,legend columns=2},
+  xmin=1,xmax=200
+]
+\nextgroupplot[
+  ylabel={Accuracy (\%)}, ymin=20, ymax=90,
+  xticklabels={},
+  legend entries={Clean validation,PGD-20 validation}
+]
+\addplot[Blue,very thick] table[x=epoch,y=clean_validation_accuracy_percent,col sep=comma]
+  {../runs/cifar10_pgd_at_igdm_full/training_log.csv};
+\addplot[Teal,very thick] table[x=epoch,y=pgd20_validation_accuracy_percent,col sep=comma]
+  {../runs/cifar10_pgd_at_igdm_full/training_log.csv};
+\draw[Muted,dashed] (axis cs:100,20) -- (axis cs:100,90);
+\draw[Muted,dashed] (axis cs:150,20) -- (axis cs:150,90);
+
+\nextgroupplot[
+  xlabel={Epoch}, ylabel={Loss}, ymin=0, ymax=2.5,
+  legend entries={Total loss,Adversarial CE loss}
+]
+\addplot[Gold,very thick] table[x=epoch,y=total_loss,col sep=comma]
+  {../runs/cifar10_pgd_at_igdm_full/training_log.csv};
+\addplot[Red,very thick] table[x=epoch,y=adversarial_ce_loss,col sep=comma]
+  {../runs/cifar10_pgd_at_igdm_full/training_log.csv};
+\draw[Muted,dashed] (axis cs:100,0) -- (axis cs:100,2.5);
+\draw[Muted,dashed] (axis cs:150,0) -- (axis cs:150,2.5);
+\end{groupplot}
+\end{tikzpicture}
+\caption{Training trajectory across 200 epochs. Dashed lines mark learning-rate decays at epochs
+100 and 150. Validation was run on the full CIFAR-10 test split after each epoch.}
+\label{fig:training}
+\end{figure}
+
+The first learning-rate reduction produces the largest step in both clean and robust validation
+accuracy. After the second reduction, PGD-20 peaks at 55.24\% (epoch 154) and then settles around
+54\%, while clean accuracy reaches its best value later at epoch 189. The final checkpoint was used
+for the independent full evaluation to preserve the specified 200-epoch protocol.
+
+\section{Final test results}
+
+\begin{table}[ht]
+\centering
+\caption{Full-test comparison against the paper's PGD-AT + IGDM CIFAR-10 targets.}
+\label{tab:results}
+\begin{tabular}{lrrrrl}
+\toprule
+Metric & This run & Paper target & Difference & Relative change & Assessment \\
+\midrule
+Clean & 81.81\% & 84.15\% & $-2.34$ pp & $-2.78$\% & \warn{Below target} \\
+PGD-20 & 53.90\% & 53.70\% & $+0.20$ pp & $+0.37$\% & \good{Meets target} \\
+AutoAttack & 50.04\% & 49.63\% & $+0.41$ pp & $+0.83$\% & \good{Exceeds target} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{takeawaybox}
+  {\bfseries\color{Navy}Robustness result.}\quad
+  Under both PGD-20 and standard AutoAttack at $\epsilon=8/255$, the final model meets the
+  reference robustness. The AutoAttack margin is small but favorable: 50.04\% versus 49.63\%.
+  Because the clean metric is lower, the result supports robustness reproduction rather than a
+  blanket claim of superior overall performance.
+\end{takeawaybox}
+
+\clearpage
+\subsection{Evaluation protocol}
+
+The final checkpoint was evaluated on all 10,000 CIFAR-10 test examples. Clean accuracy used
+unperturbed inputs. PGD-20 used 20 projected-gradient steps with step size $2/255$. AutoAttack
+used the standard $\ell_\infty$ suite: APGD-CE, targeted APGD, targeted FAB, and Square Attack.
+The final results were written only after all four AutoAttack stages completed.
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.24\textwidth} X}
+\toprule
+Test item & Value \\
+\midrule
+Checkpoint & \texttt{student\_latest.pt}, epoch 200 \\
+Number of examples & 10,000 \\
+Threat model & $\ell_\infty$, $\epsilon=8/255$ \\
+Final accuracies & Clean 81.81\%; PGD-20 53.90\%; AutoAttack 50.04\% \\
+Not evaluated & FGSM and C\&W \\
+\bottomrule
+\end{tabularx}
+
+\section{Interpretation and next steps}
+
+\subsection{What the run establishes}
+
+\begin{itemize}
+  \item The complete training and evaluation pipeline is operational: 200 epochs, checkpointing,
+    full PGD-20, and all four standard AutoAttack components completed successfully.
+  \item The student reaches the paper's adversarial robustness level under the two evaluated robust
+    metrics, including the stronger attack suite.
+  \item Robust accuracy is not explained by a single weak attack: AutoAttack remains above 50\%.
+\end{itemize}
+
+\subsection{Caveats}
+
+\begin{itemize}
+  \item This is a single-seed run (seed 0). A multi-seed mean and standard deviation are required
+    before drawing conclusions about statistical equivalence.
+  \item FGSM and C\&W were not run, so those paper columns should not be presented as reproduced.
+  \item The clean-accuracy gap of 2.34 points merits follow-up. Likely checks include checkpoint
+    selection, exact architecture details, learning-rate boundary conventions, data preprocessing,
+    and IGDM weighting.
+  \item Per-epoch ``validation'' used the CIFAR-10 test split, matching this run's implementation;
+    for model-selection rigor, a separate validation split would be preferable.
+\end{itemize}
+
+\subsection{Recommended follow-up}
+
+Run at least two additional seeds, report mean $\pm$ standard deviation, add FGSM and C\&W under
+the exact paper settings, and verify whether the paper compares the final checkpoint or a selected
+checkpoint. The epoch-189 best-clean checkpoint is also worth evaluating with PGD-20 and
+AutoAttack to quantify the attainable clean--robust trade-off without retraining.
+
+\section{Artifacts and reproducibility}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.27\textwidth} X}
+\toprule
+Artifact & Repository-relative path \\
+\midrule
+Final evaluation & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/final\_evaluation.json} \\
+Training summary & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/final\_summary.json} \\
+Training history & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/training\_log.csv} \\
+Hyperparameters & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/hyperparameters.json} \\
+Final checkpoint & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/student\_latest.pt} \\
+Best-clean checkpoint & \texttt{runs/cifar10\_pgd\_at\_igdm\_full/student\_best\_clean.pt} \\
+Experiment code & \texttt{igdm\_cifar10\_pgd\_at.py} \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Reference}
+
+H. Lee, S. Cho, and C. Kim, ``Indirect Gradient Matching for Adversarial Robust Distillation,''
+\emph{International Conference on Learning Representations (ICLR)}, 2025. The paper targets in
+Table~\ref{tab:results} correspond to the CIFAR-10 ResNet-18 PGD-AT + IGDM row reported by the
+authors.
+
+\vfill
+\begin{center}
+  \sffamily\small\color{Muted}
+  Generated directly from the completed run artifacts. Percentages are accuracy on the CIFAR-10
+  test set; ``pp'' denotes percentage points.
+\end{center}
+
+\end{document}

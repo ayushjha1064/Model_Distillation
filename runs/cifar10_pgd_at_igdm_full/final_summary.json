@@ -1,0 +1,28 @@
+{
+  "status": "training_complete",
+  "epochs_completed": 200,
+  "requested_stop_epoch": 200,
+  "best_clean_accuracy_percent": 82.26,
+  "last_epoch": {
+    "epoch": 200,
+    "total_loss": 1.0503372570800782,
+    "adversarial_ce_loss": 0.8390847938728333,
+    "igdm_loss": 0.0035208744221180677,
+    "igdm_weight": 60.0,
+    "clean_validation_accuracy_percent": 81.81,
+    "pgd20_validation_accuracy_percent": 53.99,
+    "lr": 0.0010000000000000002,
+    "epoch_time_seconds": 208.11833267100155,
+    "projected_200_epoch_seconds": 41597.11232557893,
+    "projected_200_epoch_hours": 11.554753423771924,
+    "cuda_device": "cuda:0 | NVIDIA GeForce RTX 3080 | CUDA 12.4 | PyTorch 2.5.1+cu124"
+  },
+  "paper_200_epoch_targets_percent": {
+    "clean": 84.15,
+    "fgsm": 59.21,
+    "pgd20": 53.7,
+    "cw": 51.19,
+    "autoattack": 49.63
+  },
+  "note": "Compare only after full-test PGD-20 and AutoAttack evaluation."
+}
